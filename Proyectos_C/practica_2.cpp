@@ -31,7 +31,7 @@ char ObtenerCaracter(int pos) {
 int main(){
 
   int lado;
-  printf("¿Lado del Rombo?");
+  printf("Â¿Lado del Rombo?");
   scanf("%d", &lado);
 
   if (lado>=1 && lado<=20) {
@@ -39,7 +39,7 @@ int main(){
     /* Primer salto de linea para dibujar rombo*/
     printf("\n");
 
-    /* TRIÁNGULO SUPERIOR */
+    /* TRIÃNGULO SUPERIOR */
     for(int i=1; i<=lado; i++) {
 
       for(int k=1; k<=lado-i; k++){
@@ -63,7 +63,7 @@ int main(){
       printf("\n");
     }
 
-    /* TRIÁNGULO INFERIOR */
+    /* TRIÃNGULO INFERIOR */
     for(int i=lado-1; i>=1; i--) {
 
       for(int k=1; k<=lado-i; k++){

@@ -24,7 +24,7 @@ bool EsBisiesto(int anno) {
     return (anno % 4 == 0 && anno % 100 != 0) || (anno % 400 == 0);
 }
 
-/* Número de días que tiene el mes*/
+/* NÃºmero de dÃ­as que tiene el mes*/
 int DiasDelMes(int mes, int anno) {
     int dias;
 
@@ -45,7 +45,7 @@ int DiasDelMes(int mes, int anno) {
     return dias;
 }
 
-/* Numero de años bisiestos desde 1601 */
+/* Numero de aÃ±os bisiestos desde 1601 */
 int ContarBisiestosAnteriores(int anno) {
     int limite;
     int bisiestosLimite;
@@ -58,7 +58,7 @@ int ContarBisiestosAnteriores(int anno) {
     return bisiestosLimite - bisiestosBase;
 }
 
-/* Devuelve el día de la semana del día 1 del mes/año */
+/* Devuelve el dÃ­a de la semana del dÃ­a 1 del mes/aÃ±o */
 int PrimerDiaDelMes(int mes, int anno) {
     int annosTranscurridos;
     int bisiestos;
@@ -75,7 +75,7 @@ int PrimerDiaDelMes(int mes, int anno) {
     return int(diasTotales % 7);
 }
 
-/* Nombre del mes en mayúsculas */
+/* Nombre del mes en mayÃºsculas */
 void ImprimirNombreMes(int mes) {
     if (mes == 1) {
         printf("ENERO");
@@ -117,7 +117,7 @@ void ImprimirCalendario(int mes, int anno) {
     diaActual = 1 - diaInicio;
     longitudNombre = 0;
 
-    /* Cabecera mes y año */
+    /* Cabecera mes y aÃ±o */
     ImprimirNombreMes(mes);
 
     if (mes == 5) {
@@ -139,12 +139,12 @@ void ImprimirCalendario(int mes, int anno) {
     }
     printf("%4d\n", anno);
 
-    /* Cabecera días de la semana */
+    /* Cabecera dÃ­as de la semana */
     printf("===========================\n");
     printf("LU  MA  MI  JU  VI | SA  DO\n");
     printf("===========================\n");
 
-    /* 3. Rejilla de días */
+    /* 3. Rejilla de dÃ­as */
     while (diaActual <= totalDias) {
         for (int col = 0; col < 7; col++) {
             if (diaActual >= 1 && diaActual <= totalDias) {
@@ -170,9 +170,9 @@ int main() {
     int mes;
     int anno;
 
-    printf("¿Mes (1..12)?");
+    printf("Â¿Mes (1..12)?");
     scanf("%d", &mes);
-    printf("¿Año (1601..3000)?");
+    printf("Â¿AÃ±o (1601..3000)?");
     scanf("%d", &anno);
 
     if (mes >= 1 && mes <= 12 && anno >= 1601 && anno <= 3000) {

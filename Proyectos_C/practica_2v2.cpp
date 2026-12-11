@@ -30,7 +30,7 @@ int main() {
     int lado;
     int capa;
 
-    printf("¿Lado del Rombo?");
+    printf("Â¿Lado del Rombo?");
     scanf("%d", &lado);
 
     if (lado >= 1 && lado <= 20) {
@@ -50,7 +50,7 @@ int main() {
                 } else {
                     capa = 2 * i - 2 - j;     /* Bajada simetrica */
                 }
-                printf("%c", ObtenerCaracter(j));
+                printf("%c", ObtenerCaracter(capa));
             }
             printf("\n");
         }
