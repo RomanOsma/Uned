@@ -7,10 +7,9 @@
 ************************************/
 
 #include <stdio.h>
+#include <string.h>
 
-/* =========================================================================
- * CONSTANTES GLOBALES Y TIPOS ENUMERADOS
- * ========================================================================= */
+/* Constantes */
 
 const int MaxEdificios = 20;
 const int MaxPlantas = 5;
@@ -18,7 +17,7 @@ const int MaxReservas = 100;
 const int MaxCadenaNombre = 21;
 const int MaxCadenaDir = 41;
 
-/* Tipo enumerado para las categorias de edificio y precio (BNF C+-) */
+/* Categoria del edificio */
 typedef enum TipoCategoria {
     CatSuperior,
     CatMedia,
@@ -26,24 +25,10 @@ typedef enum TipoCategoria {
     CatNinguna
 };
 
-/* Tipo enumerado para los dias de la semana (BNF C+-) */
-typedef enum TipoDia {
-    Lunes,
-    Martes,
-    Miercoles,
-    Jueves,
-    Viernes,
-    Sabado,
-    Domingo
-};
+/* Tipos de datos */
 
-/* =========================================================================
- * ESTRUCTURAS DE DATOS (TADs Y REGISTROS)
- * ========================================================================= */
-
-/* Definiciones de tipos cadena y vectores con typedef (BNF C+-) */
-typedef char TipoCadenaNombre[21];
-typedef char TipoCadenaDir[41];
+typedef char TipoCadenaNombre[MaxCadenaNombre];
+typedef char TipoCadenaDir[MaxCadenaDir];
 
 /* Registro para almacenar una Fecha */
 typedef struct TipoFecha {
@@ -117,37 +102,31 @@ typedef struct TipoOpcion {
 
 typedef TipoOpcion TipoVectorOpciones[50];
 
-/* =========================================================================
- * SUBPROGRAMAS AUXILIARES DE LECTURA ROBUSTA DE DATOS EN C+-
- * ========================================================================= */
+/* Lectura de datos por teclado */
 
-/* Lee un entero y limpia los caracteres sobrantes de la linea */
-void LeerEntero(int &val) {
+/* Descarta el resto de la linea hasta el salto de linea */
+void DescartarRestoLinea() {
     char c;
-    int leidos;
 
-    leidos = scanf("%d", &val);
-    if (leidos == 0) {
-        val = 0;
-    }
-
-    c = ' ';
-    while (c != '\n' && c != '\r') {
+    do {
         scanf("%c", &c);
-    }
+    } while (c != '\n' && c != '\r');
 }
 
-/* Lee un caracter unico y descarta los caracteres sobrantes de la linea */
+/* Lee un entero y limpia el resto de la linea */
+void LeerEntero(int &val) {
+    if (scanf("%d", &val) == 0) {
+        val = 0;
+    }
+    DescartarRestoLinea();
+}
+
+/* Lee un caracter y descarta el resto de la linea */
 char LeerCaracter() {
     char c;
-    char temp;
 
     scanf(" %c", &c);
-
-    temp = c;
-    while (temp != '\n' && temp != '\r') {
-        scanf("%c", &temp);
-    }
+    DescartarRestoLinea();
 
     return c;
 }
@@ -176,10 +155,9 @@ void LeerCadena(TipoCadenaDir s, int maxLen) {
     }
 }
 
-/* Lee una categoria textual y limpia el resto de la palabra/linea */
+/* Lee la categoria (S, M o B) y limpia el resto de la linea */
 TipoCategoria LeerCategoriaTextual() {
     char c;
-    char temp;
     TipoCategoria res;
 
     res = CatNinguna;
@@ -193,17 +171,12 @@ TipoCategoria LeerCategoriaTextual() {
         res = CatBasica;
     }
 
-    temp = c;
-    while (temp != '\n' && temp != '\r') {
-        scanf("%c", &temp);
-    }
+    DescartarRestoLinea();
 
     return res;
 }
 
-/* =========================================================================
- * SUBPROGRAMAS DE CALCULO DE FECHAS Y CALENDARIO
- * ========================================================================= */
+/* Calculo de fechas */
 
 /* Determina si un ano es bisiesto */
 bool EsBisiesto(int anno) {
@@ -349,12 +322,10 @@ int ObtenerNumApartamentos(int numHabitaciones) {
 
 /* Convierte indice 0..7 a letra 'A'..'H' */
 char IndiceALetra(int idx) {
-    return char('A' + idx);
+    return 'A' + idx;
 }
 
-/* =========================================================================
- * INICIALIZACION DE DATOS BASE (SOPORTE DE PRUEBAS)
- * ========================================================================= */
+/* Datos iniciales de prueba */
 
 void InicializarPreciosBase(TipoTablaPrecios &precios) {
     /* Categoria Superior */
@@ -379,10 +350,7 @@ void InicializarPreciosBase(TipoTablaPrecios &precios) {
 void InicializarDatosEjemplo(TipoVectorEdificios edificios, TipoListaReservas &reservas) {
     /* Edificio 9: Caleruega (Categoria Basica) */
     edificios[9].id = 9;
-    edificios[9].nombre[0] = 'C'; edificios[9].nombre[1] = 'a'; edificios[9].nombre[2] = 'l';
-    edificios[9].nombre[3] = 'e'; edificios[9].nombre[4] = 'r'; edificios[9].nombre[5] = 'u';
-    edificios[9].nombre[6] = 'e'; edificios[9].nombre[7] = 'g'; edificios[9].nombre[8] = 'a';
-    edificios[9].nombre[9] = '\0';
+    strcpy(edificios[9].nombre, "Caleruega");
     edificios[9].existe = true;
     edificios[9].categoria = CatBasica;
     edificios[9].plantas[1].numHabitaciones = 2; edificios[9].plantas[1].numApartamentos = 4;
@@ -393,11 +361,7 @@ void InicializarDatosEjemplo(TipoVectorEdificios edificios, TipoListaReservas &r
 
     /* Edificio 1: Bravo Murillo (Categoria Basica) */
     edificios[1].id = 1;
-    edificios[1].nombre[0] = 'B'; edificios[1].nombre[1] = 'r'; edificios[1].nombre[2] = 'a';
-    edificios[1].nombre[3] = 'v'; edificios[1].nombre[4] = 'o'; edificios[1].nombre[5] = ' ';
-    edificios[1].nombre[6] = 'M'; edificios[1].nombre[7] = 'u'; edificios[1].nombre[8] = 'r';
-    edificios[1].nombre[9] = 'i'; edificios[1].nombre[10] = 'l'; edificios[1].nombre[11] = 'l';
-    edificios[1].nombre[12] = 'o'; edificios[1].nombre[13] = '\0';
+    strcpy(edificios[1].nombre, "Bravo Murillo");
     edificios[1].existe = true;
     edificios[1].categoria = CatBasica;
     edificios[1].plantas[1].numHabitaciones = 3; edificios[1].plantas[1].numApartamentos = 3;
@@ -423,9 +387,7 @@ void InicializarDatosEjemplo(TipoVectorEdificios edificios, TipoListaReservas &r
     reservas.elementos[0].activa = true;
 }
 
-/* =========================================================================
- * FUNCIONALIDADES DEL MENU PRINCIPAL
- * ========================================================================= */
+/* Opciones del menu */
 
 /* OPCION E: Editar Edificio */
 void EditarEdificio(TipoVectorEdificios edificios, TipoListaReservas &reservas) {
@@ -744,7 +706,7 @@ void ReservarApartamento(TipoVectorEdificios edificios, TipoTablaPrecios precios
                     printf("    Fecha salida: %d/%d/%d\n", fSalida.dia, fSalida.mes, fSalida.anno);
                     printf("    Precio Reserva: %d euros\n\n", precioTotal);
 
-                    printf("Confirms la reserva (S/N)? ");
+                    printf("Confirmas la reserva (S/N)? ");
                     respuesta = LeerCaracter();
 
                     if (respuesta == 'S' || respuesta == 's') {
@@ -916,9 +878,7 @@ void ListarCalendarioPlanta(TipoVectorEdificios edificios, TipoListaReservas res
     } while (respuesta == 'S' || respuesta == 's');
 }
 
-/* =========================================================================
- * MENU PRINCIPAL
- * ========================================================================= */
+/* Menu principal */
 
 void MostrarMenu() {
     printf("\nGestanUNED: Gestion de alojamientos\n\n");
