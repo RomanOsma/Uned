@@ -349,6 +349,9 @@ void InicializarPreciosBase(TipoTablaPrecios &precios) {
 
 void InicializarDatosEjemplo(TipoVectorEdificios edificios, TipoListaReservas &reservas) {
     /* Edificio 9: Caleruega (Categoria Basica) */
+    int r = 0;
+    TipoReserva res;
+
     edificios[9].id = 9;
     strcpy(edificios[9].nombre, "Caleruega");
     edificios[9].existe = true;
@@ -370,21 +373,135 @@ void InicializarDatosEjemplo(TipoVectorEdificios edificios, TipoListaReservas &r
     edificios[1].plantas[4].numHabitaciones = 1; edificios[1].plantas[4].numApartamentos = 8;
     edificios[1].plantas[5].numHabitaciones = 4; edificios[1].plantas[5].numApartamentos = 2;
 
-    /* Reservas preexistentes de prueba */
-    reservas.total = 1;
-    reservas.elementos[0].idReserva = 1;
-    reservas.elementos[0].idEdificio = 9;
-    reservas.elementos[0].planta = 5;
-    reservas.elementos[0].letraApartamento = 'C';
-    reservas.elementos[0].numHabitaciones = 3;
-    reservas.elementos[0].fechaEntrada.dia = 1;
-    reservas.elementos[0].fechaEntrada.mes = 10;
-    reservas.elementos[0].fechaEntrada.anno = 2026;
-    reservas.elementos[0].fechaSalida.dia = 15;
-    reservas.elementos[0].fechaSalida.mes = 10;
-    reservas.elementos[0].fechaSalida.anno = 2026;
-    reservas.elementos[0].precioTotal = 3150;
-    reservas.elementos[0].activa = true;
+    /* Reservas preexistentes de prueba (segun enunciado opcion L + implicitas opcion R) */
+    /* Precios Basica: 1 hab = 75, 2 hab = 150, 3 hab = 225, 4 hab = 300 (euros/dia) */
+
+    /* Planta 2 (1 hab) - Edificio 9 Caleruega */
+    res.idReserva = 1; res.idEdificio = 9; res.planta = 2; res.letraApartamento = 'A';
+    res.numHabitaciones = 1;
+    res.fechaEntrada.dia = 5; res.fechaEntrada.mes = 10; res.fechaEntrada.anno = 2026;
+    res.fechaSalida.dia = 10; res.fechaSalida.mes = 10; res.fechaSalida.anno = 2026;
+    res.precioTotal = 375; res.activa = true;
+    reservas.elementos[r] = res; r++;
+
+    res.idReserva = 2; res.idEdificio = 9; res.planta = 2; res.letraApartamento = 'D';
+    res.numHabitaciones = 1;
+    res.fechaEntrada.dia = 15; res.fechaEntrada.mes = 10; res.fechaEntrada.anno = 2026;
+    res.fechaSalida.dia = 30; res.fechaSalida.mes = 10; res.fechaSalida.anno = 2026;
+    res.precioTotal = 1125; res.activa = true;
+    reservas.elementos[r] = res; r++;
+
+    res.idReserva = 3; res.idEdificio = 9; res.planta = 2; res.letraApartamento = 'H';
+    res.numHabitaciones = 1;
+    res.fechaEntrada.dia = 5; res.fechaEntrada.mes = 10; res.fechaEntrada.anno = 2026;
+    res.fechaSalida.dia = 20; res.fechaSalida.mes = 11; res.fechaSalida.anno = 2026;
+    res.precioTotal = 3450; res.activa = true;
+    reservas.elementos[r] = res; r++;
+
+    /* Planta 3 (1 hab) - Edificio 9 Caleruega */
+    res.idReserva = 4; res.idEdificio = 9; res.planta = 3; res.letraApartamento = 'A';
+    res.numHabitaciones = 1;
+    res.fechaEntrada.dia = 1; res.fechaEntrada.mes = 10; res.fechaEntrada.anno = 2026;
+    res.fechaSalida.dia = 21; res.fechaSalida.mes = 10; res.fechaSalida.anno = 2026;
+    res.precioTotal = 1500; res.activa = true;
+    reservas.elementos[r] = res; r++;
+
+    res.idReserva = 5; res.idEdificio = 9; res.planta = 3; res.letraApartamento = 'B';
+    res.numHabitaciones = 1;
+    res.fechaEntrada.dia = 5; res.fechaEntrada.mes = 10; res.fechaEntrada.anno = 2026;
+    res.fechaSalida.dia = 20; res.fechaSalida.mes = 10; res.fechaSalida.anno = 2026;
+    res.precioTotal = 1125; res.activa = true;
+    reservas.elementos[r] = res; r++;
+
+    res.idReserva = 6; res.idEdificio = 9; res.planta = 3; res.letraApartamento = 'D';
+    res.numHabitaciones = 1;
+    res.fechaEntrada.dia = 5; res.fechaEntrada.mes = 10; res.fechaEntrada.anno = 2026;
+    res.fechaSalida.dia = 20; res.fechaSalida.mes = 10; res.fechaSalida.anno = 2026;
+    res.precioTotal = 1125; res.activa = true;
+    reservas.elementos[r] = res; r++;
+
+    res.idReserva = 7; res.idEdificio = 9; res.planta = 3; res.letraApartamento = 'E';
+    res.numHabitaciones = 1;
+    res.fechaEntrada.dia = 24; res.fechaEntrada.mes = 10; res.fechaEntrada.anno = 2026;
+    res.fechaSalida.dia = 30; res.fechaSalida.mes = 10; res.fechaSalida.anno = 2026;
+    res.precioTotal = 450; res.activa = true;
+    reservas.elementos[r] = res; r++;
+
+    res.idReserva = 8; res.idEdificio = 9; res.planta = 3; res.letraApartamento = 'F';
+    res.numHabitaciones = 1;
+    res.fechaEntrada.dia = 30; res.fechaEntrada.mes = 10; res.fechaEntrada.anno = 2026;
+    res.fechaSalida.dia = 23; res.fechaSalida.mes = 12; res.fechaSalida.anno = 2026;
+    res.precioTotal = 4050; res.activa = true;
+    reservas.elementos[r] = res; r++;
+
+    res.idReserva = 9; res.idEdificio = 9; res.planta = 3; res.letraApartamento = 'H';
+    res.numHabitaciones = 1;
+    res.fechaEntrada.dia = 30; res.fechaEntrada.mes = 10; res.fechaEntrada.anno = 2026;
+    res.fechaSalida.dia = 15; res.fechaSalida.mes = 11; res.fechaSalida.anno = 2026;
+    res.precioTotal = 1200; res.activa = true;
+    reservas.elementos[r] = res; r++;
+
+    /* Planta 4 (2 hab) - Edificio 9 Caleruega */
+    res.idReserva = 10; res.idEdificio = 9; res.planta = 4; res.letraApartamento = 'A';
+    res.numHabitaciones = 2;
+    res.fechaEntrada.dia = 1; res.fechaEntrada.mes = 10; res.fechaEntrada.anno = 2026;
+    res.fechaSalida.dia = 30; res.fechaSalida.mes = 10; res.fechaSalida.anno = 2026;
+    res.precioTotal = 4350; res.activa = true;
+    reservas.elementos[r] = res; r++;
+
+    res.idReserva = 11; res.idEdificio = 9; res.planta = 4; res.letraApartamento = 'B';
+    res.numHabitaciones = 2;
+    res.fechaEntrada.dia = 1; res.fechaEntrada.mes = 10; res.fechaEntrada.anno = 2026;
+    res.fechaSalida.dia = 30; res.fechaSalida.mes = 10; res.fechaSalida.anno = 2026;
+    res.precioTotal = 4350; res.activa = true;
+    reservas.elementos[r] = res; r++;
+
+    res.idReserva = 12; res.idEdificio = 9; res.planta = 4; res.letraApartamento = 'C';
+    res.numHabitaciones = 2;
+    res.fechaEntrada.dia = 5; res.fechaEntrada.mes = 10; res.fechaEntrada.anno = 2026;
+    res.fechaSalida.dia = 20; res.fechaSalida.mes = 12; res.fechaSalida.anno = 2026;
+    res.precioTotal = 11400; res.activa = true;
+    reservas.elementos[r] = res; r++;
+
+    res.idReserva = 13; res.idEdificio = 9; res.planta = 4; res.letraApartamento = 'D';
+    res.numHabitaciones = 2;
+    res.fechaEntrada.dia = 24; res.fechaEntrada.mes = 10; res.fechaEntrada.anno = 2026;
+    res.fechaSalida.dia = 23; res.fechaSalida.mes = 11; res.fechaSalida.anno = 2026;
+    res.precioTotal = 4500; res.activa = true;
+    reservas.elementos[r] = res; r++;
+
+    /* Planta 5 (3 hab) - Edificio 9 Caleruega: reservas de octubre (segun opcion L) */
+    res.idReserva = 14; res.idEdificio = 9; res.planta = 5; res.letraApartamento = 'B';
+    res.numHabitaciones = 3;
+    res.fechaEntrada.dia = 1; res.fechaEntrada.mes = 10; res.fechaEntrada.anno = 2026;
+    res.fechaSalida.dia = 20; res.fechaSalida.mes = 10; res.fechaSalida.anno = 2026;
+    res.precioTotal = 4275; res.activa = true;
+    reservas.elementos[r] = res; r++;
+
+    res.idReserva = 15; res.idEdificio = 9; res.planta = 5; res.letraApartamento = 'C';
+    res.numHabitaciones = 3;
+    res.fechaEntrada.dia = 13; res.fechaEntrada.mes = 10; res.fechaEntrada.anno = 2026;
+    res.fechaSalida.dia = 26; res.fechaSalida.mes = 10; res.fechaSalida.anno = 2026;
+    res.precioTotal = 2925; res.activa = true;
+    reservas.elementos[r] = res; r++;
+
+    /* Planta 5 (3 hab) - Edificio 9 Caleruega: reservas de septiembre (implicitas opcion R) */
+    /* Para que en Sept 18-28 solo el apto C quede libre, A y B deben estar ocupados esas fechas */
+    res.idReserva = 16; res.idEdificio = 9; res.planta = 5; res.letraApartamento = 'A';
+    res.numHabitaciones = 3;
+    res.fechaEntrada.dia = 1; res.fechaEntrada.mes = 9; res.fechaEntrada.anno = 2026;
+    res.fechaSalida.dia = 30; res.fechaSalida.mes = 9; res.fechaSalida.anno = 2026;
+    res.precioTotal = 6525; res.activa = true;
+    reservas.elementos[r] = res; r++;
+
+    res.idReserva = 17; res.idEdificio = 9; res.planta = 5; res.letraApartamento = 'B';
+    res.numHabitaciones = 3;
+    res.fechaEntrada.dia = 1; res.fechaEntrada.mes = 9; res.fechaEntrada.anno = 2026;
+    res.fechaSalida.dia = 30; res.fechaSalida.mes = 9; res.fechaSalida.anno = 2026;
+    res.precioTotal = 6525; res.activa = true;
+    reservas.elementos[r] = res; r++;
+
+    reservas.total = r;
 }
 
 /* Opciones del menu */
